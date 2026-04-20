@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis Report - ThinkForge</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="particles">
+        <div class="particle"></div><div class="particle"></div><div class="particle"></div><div class="particle"></div>
+    </div>
+
+    <nav class="navbar">
+        <a href="index.html" class="logo-container">
+            <span class="logo-mark">TF</span>
+            <span class="logo-text">ThinkForge</span>
+        </a>
+        <div class="nav-links">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="input.html" class="nav-link">Start</a>
+            <a href="history.html" class="nav-link">History</a>
+        </div>
+    </nav>
+
+    <div class="main-content">
+        <div class="container page-shell">
+            <div class="card result-card text-center">
+                <div class="page-header">
+                    <span class="eyebrow">Analysis Report</span>
+                    <h1 id="result-title">Analysis Complete</h1>
+                    <div id="badge-container" class="mt-2"></div>
+                </div>
+
+                <div class="score-label">Decision Score</div>
+                <div class="score-display">
+                    <span id="score-text" class="score-value">0</span>
+                    <span class="score-total">/100</span>
+                </div>
+
+                <div class="decision-panel">
+                    <h3>Final Decision</h3>
+                    <p id="verdict-text"></p>
+                </div>
+
+                <div class="button-row">
+                    <a href="input.html" class="btn">Analyze Another Decision</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        $(document).ready(function() {
+            if(typeof calculateResult === "function") {
+                calculateResult();
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Processing - ThinkForge</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="particles">
+        <div class="particle"></div><div class="particle"></div><div class="particle"></div><div class="particle"></div>
+    </div>
+
+    <nav class="navbar">
+        <a href="index.html" class="logo-container">
+            <span class="logo-mark">TF</span>
+            <span class="logo-text">ThinkForge</span>
+        </a>
+    </nav>
+
+    <div class="main-content">
+        <div class="container loader-wrapper text-center">
+            <div class="spinner"></div>
+            <h2 class="mt-2" id="loading-text" style="font-size: 2rem; background: linear-gradient(to right, var(--primary), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Initializing Engine...</h2>
+            <p class="text-muted mt-2" style="font-size: 1.1rem;">Please wait while we crunch the probabilities.</p>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            const statuses = [
+                "Initializing Engine...",
+                "Analyzing risk factors...",
+                "Evaluating effort vs payoff...",
+                "Generating insights...",
+                "Finalizing verdict..."
+            ];
+
+            let i = 0;
+            const interval = setInterval(function() {
+                i++;
+                if(i < statuses.length) {
+                    $("#loading-text").fadeOut(250, function() {
+                        $(this).text(statuses[i]).fadeIn(250);
+                    });
+                } else {
+                    clearInterval(interval);
+                    window.location.href = "result.html";
+                }
+            }, 900);
+        });
+    </script>
+</body>
+</html>

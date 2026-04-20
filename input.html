@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Input - ThinkForge</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="particles">
+        <div class="particle"></div><div class="particle"></div><div class="particle"></div><div class="particle"></div>
+    </div>
+
+    <nav class="navbar">
+        <a href="index.html" class="logo-container">
+            <span class="logo-mark">TF</span>
+            <span class="logo-text">ThinkForge</span>
+        </a>
+        <div class="nav-links">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="input.html" class="nav-link">Start</a>
+            <a href="history.html" class="nav-link">History</a>
+        </div>
+    </nav>
+
+    <div class="main-content">
+        <div class="container page-shell">
+            <div class="card form-card">
+                <div class="page-header text-center">
+                    <span class="eyebrow">Decision Setup</span>
+                    <h2>Initialize Analysis</h2>
+                    <p>Define your decision and weigh the strategic factors below.</p>
+                </div>
+
+                <div id="decisionForm" class="form-layout">
+                    <div class="form-group">
+                        <label for="decisionName">What are you trying to decide?</label>
+                        <textarea id="decisionName" placeholder="e.g., Should I launch a startup?"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="rewardLevel">Expected Payoff</label>
+                        <select id="rewardLevel">
+                            <option value="">-- Select Payoff --</option>
+                            <option value="high">Massive / Life-Changing</option>
+                            <option value="medium">Noticeable Improvement</option>
+                            <option value="low">Slight Benefit</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="timeframe">Timeframe to Impact</label>
+                        <select id="timeframe">
+                            <option value="">-- Select Timeframe --</option>
+                            <option value="short">Short-term (Days/Weeks)</option>
+                            <option value="medium">Medium-term (Months)</option>
+                            <option value="long">Long-term (Years)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="effortLevel">Required Effort</label>
+                        <select id="effortLevel">
+                            <option value="">-- Select Effort --</option>
+                            <option value="high">Heavy (Months of focus)</option>
+                            <option value="medium">Moderate (Weeks of work)</option>
+                            <option value="low">Light (Quick win)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="riskLevel">Potential Downside</label>
+                        <select id="riskLevel">
+                            <option value="">-- Select Risk --</option>
+                            <option value="high">Critical Risk (Major loss)</option>
+                            <option value="medium">Manageable Risk (Recoverable)</option>
+                            <option value="low">Low Risk (Very safe)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" onclick="analyze()" class="btn">Analyze Decision</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

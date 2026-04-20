@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - ThinkForge</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="particles">
+        <div class="particle"></div><div class="particle"></div><div class="particle"></div><div class="particle"></div>
+    </div>
+
+    <nav class="navbar">
+        <a href="index.html" class="logo-container">
+            <img src="logo.png" alt="ThinkForge Logo" class="logo-img" onerror="this.src='https://via.placeholder.com/40x40/facc15/0f172a?text=TF'">
+            <span class="logo-text">ThinkForge</span>
+        </a>
+        <div class="nav-links">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="input.html" class="nav-link">Start</a>
+            <a href="history.html" class="nav-link" style="color: var(--accent);">History</a>
+        </div>
+    </nav>
+
+    <div class="main-content">
+        <div class="container" style="animation: fadeIn 0.5s ease;">
+            <div class="text-center" style="margin-bottom: 3rem;">
+                <h1 style="font-size: 3rem; font-weight: 800; color: var(--text-main);">Your Decision Journey</h1>
+                <p class="text-muted mt-2">Track, filter, and review your strategic outcomes over time.</p>
+            </div>
+
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all">All Records</button>
+                <button class="filter-btn" data-filter="safe">Optimal Paths</button>
+                <button class="filter-btn" data-filter="balanced">Calculated Risks</button>
+                <button class="filter-btn" data-filter="risky">High Danger</button>
+            </div>
+
+            <div class="grid" id="history-container">
+                <!-- Cards populated by JS -->
+            </div>
+        </div>
+    </div>
+
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        $(document).ready(function() {
+            if(typeof loadHistory === "function") loadHistory();
+
+            $(".filter-btn").click(function() {
+                $(".filter-btn").removeClass("active");
+                $(this).addClass("active");
+                const filter = $(this).data("filter");
+
+                $(".history-card").each(function() {
+                    if (filter === "all") {
+                        $(this).fadeIn(300);
+                    } else {
+                        if ($(this).hasClass(filter)) {
+                            $(this).fadeIn(300);
+                        } else {
+                            $(this).hide();
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
